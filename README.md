@@ -73,10 +73,49 @@ docker run -p 5000:5000 -v $(pwd)/data:/app/data uni-baq
 
 La aplicación estará disponible en `http://localhost:5000`
 
+## Despliegue a Producción (Render)
+
+### Opción 1: Deploy desde GitHub (recomendado)
+
+1. Sube tu código a un repositorio de GitHub
+2. Ve a [Render Dashboard](https://dashboard.render.com/)
+3. Click en **New +** → **Web Service**
+4. Conecta tu repositorio de GitHub
+5. Render detectará automáticamente el `render.yaml` y el `Dockerfile`
+6. Click en **Create Web Service**
+
+### Opción 2: Deploy manual con Blueprint
+
+```bash
+# Asegúrate de que tu código esté en Git
+git add .
+git commit -m "Production ready"
+git push
+
+# Render detectará automáticamente:
+# - Dockerfile para el build
+# - render.yaml para la configuración
+```
+
+### Variables de entorno en Render
+
+El archivo `render.yaml` ya incluye:
+- `PORT=5000` - Puerto del servidor
+- `DEBUG=false` - Desactiva modo debug
+- `PYTHONUNBUFFERED=1` - Logs en tiempo real
+
+### Características de producción
+
+✅ **Gunicorn** - Servidor WSGI para producción con 4 workers  
+✅ **SSL/HTTPS** - Automático en Render  
+✅ **Health checks** - Monitoreo automático  
+✅ **Auto-deploy** - Se actualiza con cada push a main  
+
 ## Dependencias principales
 
 ```
 flask
 pandas
 matplotlib
+gunicorn
 ```
