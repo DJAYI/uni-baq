@@ -54,9 +54,24 @@ pip install -r requirements.txt
 
 ## Ejecutar el servidor
 
+### Con Python (local)
+
 ```bash
 python api/app.py # Punto de arranque de la aplicación
 ```
+
+### Con Docker
+
+```bash
+# Construir y ejecutar con Docker Compose
+docker compose up --build
+
+# O con Docker directamente
+docker build -t uni-baq .
+docker run -p 5000:5000 -v $(pwd)/data:/app/data uni-baq
+```
+
+La aplicación estará disponible en `http://localhost:5000`
 
 ## Dependencias principales
 
