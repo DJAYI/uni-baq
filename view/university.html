@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ university.nombre }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="mb-1">{{ university.nombre }}</h2>
+    <p class="text-muted mb-1">{{ university.ubicacion }} — {{ university.direccion }}</p>
+    {% if university.link %}
+    <a href="{{ university.link }}" target="_blank" rel="noopener">Sitio web oficial ↗</a>
+    {% endif %}
+  </div>
+  <a href="/q/plots/{{ university.snies }}" class="btn btn-outline-primary">Ver estadísticas</a>
+</div>
+
+<h5 class="mb-3">{{ university.num_programas }} Programas Académicos</h5>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Programa</th>
+          <th>Área de Conocimiento</th>
+          <th>Modalidad</th>
+          <th>Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in university.programas %}
+        <tr>
+          <td>{{ p.nombre }}</td>
+          <td><span class="badge bg-secondary fw-normal">{{ p.area }}</span></td>
+          <td>{{ p.modalidad }}</td>
+          <td>{{ p.duracion }} {{ p.periodo | lower }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<a href="/q/universities" class="btn btn-link ps-0 mt-3">← Volver a la lista</a>
+{% endblock %}
